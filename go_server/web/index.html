@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Товары: тест API</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-title">
+        <h1>Каталог товаров: тест API</h1>
+        <p class="header-note">Черновик интерфейса для проверки маршрутов <code>/api/products</code></p>
+      </div>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="btn btn-secondary"
+        aria-pressed="false"
+      >Тёмная тема</button>
+    </div>
+  </header>
+
+  <main class="container main-stack">
+    <section class="controls-grid" aria-label="Формы создания и фильтрации">
+      <section class="panel" aria-labelledby="create-heading">
+        <div class="panel-head">
+          <span class="method-tag method-post">POST</span>
+          <h2 id="create-heading">Добавить товар</h2>
+        </div>
+        <form id="create-form" class="form-stack" novalidate>
+          <div class="field">
+            <label for="product-name">Название</label>
+            <input
+              id="product-name"
+              name="name"
+              type="text"
+              placeholder="Название товара"
+              autocomplete="off"
+            >
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="product-price">Цена</label>
+              <input
+                id="product-price"
+                name="price"
+                type="number"
+                step="any"
+                placeholder="0"
+              >
+            </div>
+            <div class="field">
+              <label for="product-stock">Остаток</label>
+              <input
+                id="product-stock"
+                name="stock"
+                type="number"
+                step="1"
+                placeholder="0"
+              >
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" id="create-submit" class="btn btn-primary">Создать товар</button>
+          </div>
+          <p id="create-feedback" class="feedback" role="status" aria-live="polite" hidden></p>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="filter-heading">
+        <div class="panel-head">
+          <span class="method-tag method-get">GET</span>
+          <h2 id="filter-heading">Фильтр по цене</h2>
+        </div>
+        <form id="filter-form" class="form-stack" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="min-price">Цена от (minPrice)</label>
+              <input
+                id="min-price"
+                name="minPrice"
+                type="number"
+                step="any"
+                placeholder="0"
+              >
+            </div>
+            <div class="field">
+              <label for="max-price">Цена до (maxPrice)</label>
+              <input
+                id="max-price"
+                name="maxPrice"
+                type="number"
+                step="any"
+                placeholder="Без ограничения"
+              >
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" id="filter-submit" class="btn btn-secondary">Применить фильтр</button>
+            <button type="button" id="filter-reset" class="btn btn-ghost">Сбросить</button>
+          </div>
+          <p id="filter-feedback" class="feedback" role="status" aria-live="polite" hidden></p>
+        </form>
+      </section>
+    </section>
+
+    <section class="panel catalog-panel" aria-labelledby="catalog-heading">
+      <div class="catalog-head">
+        <div class="panel-head">
+          <h2 id="catalog-heading">Список товаров</h2>
+          <span id="catalog-count" class="count-label" aria-live="polite"></span>
+        </div>
+        <button type="button" id="refresh-btn" class="btn btn-secondary">Обновить</button>
+      </div>
+
+      <div id="catalog-loading" class="state-box" role="status" aria-live="polite">
+        Загрузка списка товаров...
+      </div>
+
+      <div id="catalog-error" class="state-box state-error" role="alert" hidden>
+        <p id="catalog-error-text"></p>
+        <button type="button" id="retry-btn" class="btn btn-secondary">Повторить загрузку</button>
+      </div>
+
+      <div id="catalog-empty" class="state-box" hidden>
+        <p id="catalog-empty-text"></p>
+        <button type="button" id="empty-reset-btn" class="btn btn-secondary" hidden>Сбросить фильтр</button>
+      </div>
+
+      <div id="catalog-table-wrap" class="table-wrap" hidden>
+        <table class="products-table">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Название</th>
+              <th scope="col">Цена</th>
+              <th scope="col">Остаток (PATCH)</th>
+              <th scope="col">Удаление (DELETE)</th>
+            </tr>
+          </thead>
+          <tbody id="products-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="response-heading">
+      <div class="response-head">
+        <h2 id="response-heading">Последний ответ сервера</h2>
+        <span id="response-meta" class="response-meta">Ожидание запроса</span>
+      </div>
+      <pre id="response-body" class="response-body">Запросы ещё не отправлялись.</pre>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Лабораторная работа №7, вариант 2 (Go + SQLite)</p>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
